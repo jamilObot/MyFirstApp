@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
 import { Link, useLocalSearchParams } from "expo-router";
 import { CLIENTS_DATA } from "@/features/clients/data/clientData";
 import SearchBar from "@/shared/components/SearchBar";
 import OrderSummaryCard from "../components/OrderSummaryCard";
+import QuickActionCard from "../components/QuickActionCard";
 import ClientList from "@/features/clients/components/ClientList";
 
 import BottomNavbar, { TabName } from "@/shared/components/BottomNavbar";
@@ -67,33 +67,45 @@ export default function HomeScreen(): React.JSX.Element {
 
         {/* Quick Action Cards */}
         <View style={styles.actionRow}>
-          <Link href="/measurement/new" asChild>
-            <TouchableOpacity style={styles.actionCard} activeOpacity={0.8}>
-              <View style={[styles.iconBox, { backgroundColor: "#F3E7DF" }]}>
-                <Ionicons name="pencil-outline" size={20} color="#8E5B49" />
-              </View>
-              <Text style={styles.actionTitle}>New{"\n"}measurement</Text>
-              <Text style={styles.actionSub}>Record a client fitting</Text>
-            </TouchableOpacity>
-          </Link>
-
-          <Link href="/clients/add" asChild>
-            <TouchableOpacity style={styles.actionCard} activeOpacity={0.8}>
-              <View style={[styles.iconBox, { backgroundColor: "#E4EAE2" }]}>
-                <Ionicons name="person-add-outline" size={20} color="#546B53" />
-              </View>
-              <Text style={styles.actionTitle}>Add client</Text>
-              <Text style={styles.actionSub}>Create a client profile</Text>
-            </TouchableOpacity>
-          </Link>
+          <QuickActionCard
+            title={"New\nmeasurement"}
+            description="Record a client fitting"
+            iconName="pencil-outline"
+            iconBackgroundColor="#F3E7DF"
+            iconColor="#8E5B49"
+            linkTo="/measurement/new"
+          />
+          <QuickActionCard
+            title="Add client"
+            description="Create a client profile"
+            iconName="person-add-outline"
+            iconBackgroundColor="#E4EAE2"
+            iconColor="#546B53"
+            linkTo="/clients/add"
+          />
         </View>
 
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Measurements</Text>
-          <Link href="/measurement">
-            <Text style={styles.viewAllText}>View records</Text>
-          </Link>
+        {/* Measurements Section */}
+
+        <View style={styles.actionRow}>
+          <QuickActionCard
+            title={"View\nmeasurement"}
+            description="View client measurement records"
+            iconName="reader-outline"
+            iconBackgroundColor="#F3E7DF"
+            iconColor="#8E5B49"
+            linkTo="/measurement"
+          />
+          <QuickActionCard
+            title="Check orders"
+            description="View and manage client orders"
+            iconName="cart-outline"
+            iconBackgroundColor="#F3E7DF"
+            iconColor="#8E5B49"
+          />
         </View>
+
+        
 
         {/* Upcoming Fittings Section */}
         <View style={styles.sectionHeader}>

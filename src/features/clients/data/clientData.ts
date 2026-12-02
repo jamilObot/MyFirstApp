@@ -4,7 +4,7 @@ export interface Client {
   avatarBg: string;
   name: string;
   category: string;
-  measurementGender: 'Woman' | 'Man';
+  measurementGender: 'Female' | 'Male';
   measurementsCount: number;
   lastUpdated: string;
   isRecent: boolean;
@@ -35,7 +35,7 @@ export const CLIENTS_DATA: Client[] = [
     avatarBg: '#EBD9C8',
     name: 'Amara Okafor',
     category: 'Bridal',
-    measurementGender: 'Woman',
+    measurementGender: 'Female',
     measurementsCount: 12,
     lastUpdated: '12 Sep',
     isRecent: true,
@@ -50,7 +50,7 @@ export const CLIENTS_DATA: Client[] = [
     avatarBg: '#D8E0D5',
     name: 'James Mensah',
     category: 'Menswear',
-    measurementGender: 'Man',
+    measurementGender: 'Male',
     measurementsCount: 11,
     lastUpdated: '08 Sep',
     isRecent: true,
@@ -65,7 +65,7 @@ export const CLIENTS_DATA: Client[] = [
     avatarBg: '#DDD6E8',
     name: 'Sofia Zane',
     category: 'Evening wear',
-    measurementGender: 'Woman',
+    measurementGender: 'Female',
     measurementsCount: 14,
     lastUpdated: '30 Aug',
     isRecent: true,
@@ -80,7 +80,7 @@ export const CLIENTS_DATA: Client[] = [
     avatarBg: '#EED6C9',
     name: 'Efua Asante',
     category: 'Womenswear',
-    measurementGender: 'Woman',
+    measurementGender: 'Female',
     measurementsCount: 8,
     lastUpdated: '12 Sep',
     isRecent: false,
@@ -95,7 +95,7 @@ export const CLIENTS_DATA: Client[] = [
     avatarBg: '#DDD5CC',
     name: 'Kojo Boateng',
     category: 'Menswear',
-    measurementGender: 'Man',
+    measurementGender: 'Male',
     measurementsCount: 9,
     lastUpdated: '18 Aug',
     isRecent: false,
@@ -123,7 +123,7 @@ export function addClientRecord(values: NewClientRecord): Client {
     avatarBg: '#EBD9C8',
     name: values.fullName.trim(),
     category: 'Womenswear',
-    measurementGender: 'Woman',
+    measurementGender: 'Female',
     measurementsCount: 0,
     lastUpdated: 'Just now',
     isRecent: true,
